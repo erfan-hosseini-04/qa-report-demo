@@ -2,6 +2,16 @@
 
 ![QA report demo cover](cover-square.png)
 
+## Packages
+
+| Package | Scope | Starting price |
+| --- | --- | --- |
+| Quick check | One core journey, bug list with steps/evidence | 50 USDT |
+| Standard | Core journeys, forms, responsive/accessibility basics, retest round | 120 USDT |
+| API/bot QA | Telegram/API/webhook flows with safe test data | Quoted after scope |
+
+Final price and delivery time are confirmed in writing. Milestone payment in USDT/USDC. Text-only, asynchronous communication.
+
 > **Demo project — not client work.** It contains a self-test of my own demo landing page (real findings) and a sample report for a fictional product (format only).
 
 ## What this demo shows
