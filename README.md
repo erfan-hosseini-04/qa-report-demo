@@ -2,7 +2,7 @@
 
 ![QA report demo cover](cover-square.png)
 
-> **Demo project — not client work.** The product, test session, findings, and evidence notes in this folder are fictional examples created to demonstrate a structured QA deliverable.
+> **Demo project — not client work.** It contains a self-test of my own demo landing page (real findings) and a sample report for a fictional product (format only).
 
 ## What this demo shows
 
@@ -14,8 +14,14 @@
 
 ## Files
 
-- [`sample-qa-report.md`](sample-qa-report.md) — complete fictional sample report and templates
+- [`landing-page-test-report.md`](landing-page-test-report.md): real defects, screenshots and retest results. Start here.
+- [`sample-qa-report.md`](sample-qa-report.md): fictional sample report and reusable templates
+- `evidence/`: screenshots for the landing page report
 - `cover-square.png` — square portfolio cover
+
+## What you receive
+
+A written report with steps, expected and actual results, severity, priority and screenshots, plus one retest round if agreed in the scope. Communication is text-only and asynchronous.
 
 ## Typical QA scope
 

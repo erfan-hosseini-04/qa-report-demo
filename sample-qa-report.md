@@ -12,7 +12,7 @@
 | Tester | Seyed Erfan Hosseini Renani |
 | Scope | Login, lead list, lead creation, search/filter, CSV export, mobile layout |
 | Overall result | Core flow usable; 1 high-severity export issue and 2 medium issues need fixes before release |
-| Recommendation | Fix QA-001, retest export permissions, then run the regression checklist |
+| Recommendation | Fix QA-001, retest the filtered export, then run the regression checklist |
 
 ### Findings by severity
 
@@ -21,7 +21,7 @@
 | Critical | 0 | Blocks release, data loss, security/privacy failure |
 | High | 1 | Major feature broken or incorrect data exposed/exported |
 | Medium | 2 | Important flow impaired with a workaround |
-| Low | 2 | Minor usability, copy, or visual issue |
+| Low | 1 | Minor usability, copy, or visual issue |
 
 ## 2. Environment
 
@@ -76,6 +76,11 @@ No production account, real customer data, password, API key, or wallet credenti
 | TC-13 | Accessibility | Main form can be completed by keyboard | Pass | Visible focus states |
 | TC-14 | Errors | Offline submit shows retry message | Pass | Entered data retained |
 | TC-15 | Regression | Edited lead appears after refresh | Pass | Updated timestamp shown |
+| TC-16 | Form | Success message is readable after saving | Fail | Disappears too fast; see QA-004 |
+| TC-17 | Auth | Expired session shows a clear message | Not tested | Session timeout could not be shortened |
+| TC-18 | Export | Non-admin role cannot export | Not tested | Only an admin account was provided |
+
+Totals: 11 pass, 4 fail, 1 blocked, 2 not tested.
 
 Result values: **Pass**, **Fail**, **Blocked**, **Not tested**.
 
@@ -117,7 +122,7 @@ The CSV contains leads with every status, including records hidden by the active
 **Impact**  
 Users may share or process the wrong dataset. If filters are used to limit sensitive records, this could expose more data than intended.
 
-**Evidence notes**
+**Evidence notes** (illustrative file names; no files exist for this fictional product)
 
 - Screenshot example: `evidence/qa-001-filtered-table.png` — table filtered to New.
 - File example: `evidence/qa-001-export.csv` — fictional rows showing mixed statuses.
@@ -143,12 +148,18 @@ Users may share or process the wrong dataset. If filters are used to limit sensi
 | Frequency | Always |
 | Retest status | Not retested |
 
+**Summary**  
+The result count keeps showing the total after a search or status filter.
+
+**Preconditions**  
+Admin test account; workspace with 25 fictional leads.
+
 **Reproduction steps**
 
 1. Open **Leads** with 25 fictional records.
 2. Search for a term matching 3 records.
 3. Observe the result count above the table.
-4. Clear the search and apply a status filter.
+4. Clear the search, apply a status filter and observe the count again.
 
 **Expected result**  
 The count updates to the number of matching records after every search/filter change.
@@ -164,6 +175,11 @@ Users cannot trust the summary count when checking campaign or follow-up volume.
 - Screenshot example: `evidence/qa-002-count-mismatch.png`.
 - Issue occurs with search and status filters.
 - Refreshing the page resets the filter and count.
+- Workaround: count the visible rows.
+
+**Suggested acceptance criteria**
+
+- The count equals the number of matching records after search, filter and clearing.
 
 ---
 
@@ -177,6 +193,12 @@ Users cannot trust the summary count when checking campaign or follow-up volume.
 | Environment | Staging `demo-1.4.0`, Chrome device toolbar, 390×844 |
 | Frequency | Always |
 | Retest status | Not retested |
+
+**Summary**  
+On a narrow screen the row action menu extends past the right edge.
+
+**Preconditions**  
+Admin test account; at least one lead.
 
 **Reproduction steps**
 
@@ -198,6 +220,11 @@ Mobile users may be unable to complete row actions without rotating the device o
 - Screenshot example: `evidence/qa-003-mobile-menu.png`.
 - Desktop viewport is unaffected.
 - Suggested check: menu positioning near viewport edges and safe-area padding.
+- Workaround: rotate the device or use a desktop.
+
+**Suggested acceptance criteria**
+
+- Every menu action is visible and tappable at 360px and 390px widths.
 
 ---
 
@@ -209,8 +236,20 @@ Mobile users may be unable to complete row actions without rotating the device o
 | Priority | P3 — schedule after higher-priority fixes |
 | Area | Lead creation feedback |
 | Environment | Staging `demo-1.4.0`, Chrome |
-| Frequency | Sometimes |
+| Frequency | Sometimes (2/5 attempts) |
 | Retest status | Not retested |
+
+**Summary**  
+The message confirming a saved lead can vanish before it is read.
+
+**Preconditions**  
+Admin test account on the Leads page.
+
+**Reproduction steps**
+
+1. Click **Add lead** and fill in the required fields with fictional data.
+2. Click **Save**.
+3. Watch the success message while the list refreshes.
 
 **Expected result**  
 The success message remains visible long enough to read and is announced to assistive technology.
@@ -225,6 +264,10 @@ Users may submit the form again because they are unsure whether the lead was sav
 
 - Screen recording example: `evidence/qa-004-toast.mp4`.
 - Lead is saved correctly; this is feedback timing, not data loss.
+
+**Suggested acceptance criteria**
+
+- The message stays for at least 5 seconds or until dismissed, and is announced by a screen reader.
 
 ## 6. Observations and questions
 
